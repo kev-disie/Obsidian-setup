@@ -89,7 +89,7 @@ def verify_token(token):
     return jwt.decode(token, key, algorithms=["RS256"])
 ```
 
-__Fixed logic (preferred: ignore jku entirely, use a local key store):
+__Fixed logic (preferred: ignore jku entirely, use a local key store):__
 
 ```
 TRUSTED_KEYS = load_keys_from_server_config()   # loaded at startup, not from the token
@@ -102,7 +102,7 @@ def verify_token(token):
     return jwt.decode(token, key, algorithms=["RS256"])   # fixed algorithm allow-list
 ```
 
-__If a remote JWKS URL is genuinely required:
+__If a remote JWKS URL is genuinely required:__
 
 ```
 TRUSTED_JWKS_URLS = {"https://auth.example.com/.well-known/jwks.json"}
